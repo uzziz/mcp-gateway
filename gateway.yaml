@@ -1,0 +1,23 @@
+# MCP Gateway Configuration
+# Define upstream MCP servers that this gateway proxies to.
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+
+database:
+  path: "gateway.db"
+
+# Rate limiting defaults (per API key)
+rate_limits:
+  requests_per_minute: 60
+  requests_per_day: 10000
+
+# Upstream MCP servers
+servers:
+  - name: "filesystem"
+    url: "http://localhost:3001"
+    transport: "sse"
+  # - name: "database"
+  #   url: "stdio://python mcp_db_server.py"
+  #   transport: "stdio"
